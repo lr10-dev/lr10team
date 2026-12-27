@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#120020"><meta name="description" content="Contagem regressiva interativa até o Ano Novo — LR10TEAM"><title>Contagem Regressiva — Ano Novo | by lr10team</title><meta name="author" content="lr10team"><meta name="copyright" content="© 2026 lr10team. Todos os direitos reservados."><!-- Criado por lr10team. Não remova estes créditos. --><style>:root {--fundo: #120020;--neon: #8A00FF;--lilas: #C44DFF;--texto: #FFFFFF;--prata: #A7A7B3;--card: rgba(138, 0, 255, 0.09);--border: rgba(196, 77, 255, 0.3);--glow: 0 0 24px rgba(138, 0, 255, 0.45);--font: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;}* { box-sizing: border-box; margin: 0; padding: 0; }html, body { min-height: 100%; }body {font-family: var(--font);color: var(--texto);background: var(--fundo);overflow-x: hidden;display: flex;flex-direction: column;min-height: 100vh;position: relative;-webkit-font-smoothing: antialiased;}body::before {content: '';position: fixed;inset: 0;background:radial-gradient(ellipse 70% 50% at 50% -8%, rgba(138, 0, 255, 0.32), transparent 70%),radial-gradient(ellipse 50% 40% at 90% 95%, rgba(196, 77, 255, 0.16), transparent 70%),radial-gradient(ellipse 45% 35% at 5% 80%, rgba(138, 0, 255, 0.14), transparent 70%);pointer-events: none;z-index: 0;}body::after {content: '';position: fixed;inset: 0;background-image: linear-gradient(rgba(196, 77, 255, 0.035) 1px, transparent 1px),linear-gradient(90deg, rgba(196, 77, 255, 0.035) 1px, transparent 1px);background-size: 48px 48px;mask-image: linear-gradient(to bottom, transparent 20%, #000 100%);-webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000 100%);pointer-events: none;z-index: 0;}canvas#céu {position: fixed;inset: 0;width: 100%;height: 100%;pointer-events: none;z-index: 1;}.topo {position: relative;z-index: 3;width: 100%;max-width: 1180px;margin: 0 auto;padding: 20px 24px;display: flex;align-items: center;justify-content: space-between;gap: 16px;flex-wrap: wrap;}.marca {display: inline-flex;align-items: center;gap: 11px;text-decoration: none;color: var(--texto);user-select: none;-webkit-user-select: none;}.marca-ícone {width: 36px;height: 36px;border-radius: 11px;display: grid;place-items: center;font-weight: 900;font-size: 0.82rem;letter-spacing: -0.04em;color: var(--texto);background: linear-gradient(135deg, var(--neon), var(--lilas));box-shadow: var(--glow);border: 1px solid rgba(255, 255, 255, 0.28);}.marca-texto {display: flex;flex-direction: column;line-height: 1.15;}.marca-texto strong {font-size: 0.95rem;letter-spacing: 0.14em;font-weight: 800;}.marca-texto small {font-size: 0.62rem;letter-spacing: 0.22em;text-transform: uppercase;color: var(--prata);}.controles {display: flex;align-items: center;gap: 8px;flex-wrap: wrap;}.ctrl {appearance: none;font: inherit;color: var(--prata);background: rgba(138, 0, 255, 0.1);border: 1px solid var(--border);border-radius: 12px;padding: 9px 12px;font-size: 0.8rem;font-weight: 600;cursor: pointer;display: inline-flex;align-items: center;gap: 7px;transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);}.ctrl:hover, .ctrl:focus-visible, .ctrl[aria-pressed="true"] {color: var(--texto);border-color: var(--lilas);background: rgba(196, 77, 255, 0.2);transform: translateY(-2px);outline: none;}.ctrl svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }select.ctrl {padding-right: 10px;cursor: pointer;}select.ctrl option {background: var(--fundo);color: var(--texto);}.principal {position: relative;z-index: 2;flex: 1;width: 100%;max-width: 1000px;margin: 0 auto;padding: clamp(16px, 4vh, 44px) 20px 24px;text-align: center;display: flex;flex-direction: column;align-items: center;justify-content: center;}.selo {display: inline-flex;align-items: center;gap: 9px;font-size: 0.72rem;letter-spacing: 0.24em;text-transform: uppercase;color: var(--lilas);border: 1px solid rgba(196, 77, 255, 0.42);background: rgba(138, 0, 255, 0.12);border-radius: 999px;padding: 8px 18px;margin-bottom: 22px;backdrop-filter: blur(8px);-webkit-backdrop-filter: blur(8px);}.ponto-vivo {width: 7px;height: 7px;border-radius: 50%;background: var(--lilas);box-shadow: 0 0 10px var(--lilas);animation: pulsar-ponto 1.6s ease-in-out infinite;}@keyframes pulsar-ponto {0%, 100% { opacity: 1; transform: scale(1); }50% { opacity: 0.4; transform: scale(0.75); }}h1 {font-size: clamp(2.1rem, 6.4vw, 4.2rem);font-weight: 900;line-height: 1.06;letter-spacing: -0.03em;margin-bottom: 12px;background: linear-gradient(115deg, var(--texto) 8%, var(--lilas) 52%, var(--neon) 100%);background-size: 200% auto;-webkit-background-clip: text;background-clip: text;color: transparent;animation: brilho-titulo 7s linear infinite;}@keyframes brilho-titulo {0% { background-position: 0% center; }100% { background-position: 200% center; }}.subtítulo {color: var(--prata);font-size: clamp(0.92rem, 2.4vw, 1.1rem);margin-bottom: 38px;letter-spacing: 0.02em;}.timer {display: grid;grid-template-columns: repeat(4, minmax(0, 1fr));gap: clamp(10px, 2vw, 20px);width: 100%;perspective: 900px;}.bloco {--tilt-x: 0deg;--tilt-y: 0deg;background: linear-gradient(160deg, rgba(138, 0, 255, 0.14), rgba(18, 0, 32, 0.72));border: 1px solid var(--border);border-radius: 20px;padding: clamp(20px, 3.4vw, 32px) 8px;backdrop-filter: blur(14px);-webkit-backdrop-filter: blur(14px);box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);position: relative;overflow: hidden;transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;}.bloco:hover {border-color: var(--lilas);box-shadow: 0 22px 50px rgba(138, 0, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);}.bloco::before {content: '';position: absolute;inset: -50% -20% auto;height: 120%;background: radial-gradient(circle at 50% 0%, rgba(196, 77, 255, 0.22), transparent 62%);opacity: 0;transition: opacity 0.3s;pointer-events: none;}.bloco:hover::before { opacity: 1; }.bloco::after {content: '';position: absolute;left: 14%;right: 14%;bottom: 0;height: 2px;background: linear-gradient(90deg, transparent, var(--neon), var(--lilas), transparent);opacity: 0.9;}.número {display: block;font-size: clamp(2.5rem, 9vw, 5.2rem);font-weight: 900;font-variant-numeric: tabular-nums;line-height: 1;letter-spacing: -0.04em;color: var(--lilas);text-shadow: 0 0 30px rgba(196, 77, 255, 0.5);will-change: transform, opacity;}.número.trocou { animation: trocar 0.38s cubic-bezier(0.2, 0.9, 0.3, 1); }@keyframes trocar {0% { transform: translateY(-10px) scale(1.06); opacity: 0.35; filter: blur(3px); }100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }}.rótulo {display: block;margin-top: 12px;font-size: clamp(0.68rem, 1.7vw, 0.84rem);text-transform: uppercase;letter-spacing: 0.2em;color: var(--prata);}.painel {width: 100%;max-width: 760px;margin-top: 34px;display: grid;grid-template-columns: auto 1fr;align-items: center;gap: 26px;padding: 22px 26px;border-radius: 22px;background: rgba(138, 0, 255, 0.07);border: 1px solid rgba(196, 77, 255, 0.22);backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px);text-align: left;}.anel {position: relative;width: 104px;height: 104px;flex-shrink: 0;}.anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }.anel circle {fill: none;stroke-width: 8;stroke-linecap: round;}.anel .fundo { stroke: rgba(167, 167, 179, 0.18); }.anel .frente {stroke: url(#gradienteAnel);stroke-dasharray: 289.03;stroke-dashoffset: 289.03;transition: stroke-dashoffset 0.7s ease;filter: drop-shadow(0 0 7px rgba(196, 77, 255, 0.75));}.anel-valor {position: absolute;inset: 0;display: grid;place-items: center;font-size: 1.15rem;font-weight: 800;color: var(--lilas);font-variant-numeric: tabular-nums;}.estatísticas { min-width: 0; }.stats-grid {display: grid;grid-template-columns: repeat(3, 1fr);gap: 14px;margin-top: 14px;}.stat span {display: block;font-size: 1.22rem;font-weight: 800;color: var(--texto);font-variant-numeric: tabular-nums;}.stat small {font-size: 0.68rem;text-transform: uppercase;letter-spacing: 0.14em;color: var(--prata);}.barra {margin-top: 16px;height: 6px;border-radius: 999px;background: rgba(167, 167, 179, 0.16);overflow: hidden;}.barra-preenchimento {height: 100%;width: 0%;border-radius: inherit;background: linear-gradient(90deg, var(--neon), var(--lilas));box-shadow: 0 0 14px rgba(138, 0, 255, 0.8);transition: width 0.7s ease;}.ações {display: flex;align-items: center;justify-content: center;gap: 12px;flex-wrap: wrap;margin-top: 30px;}.discord {display: inline-flex;align-items: center;gap: 10px;padding: 14px 28px;border-radius: 999px;background: linear-gradient(135deg, var(--neon), var(--lilas));color: var(--texto);font-size: 0.95rem;font-weight: 800;letter-spacing: 0.02em;text-decoration: none;border: 1px solid rgba(255, 255, 255, 0.24);box-shadow: 0 10px 30px rgba(138, 0, 255, 0.45);transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;}.discord:hover, .discord:focus-visible {transform: translateY(-3px);box-shadow: 0 18px 38px rgba(196, 77, 255, 0.65);filter: brightness(1.08);outline: none;}.discord svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }.fantasma {appearance: none;font: inherit;color: var(--prata);background: rgba(138, 0, 255, 0.08);border: 1px solid var(--border);border-radius: 999px;padding: 13px 22px;font-size: 0.86rem;font-weight: 700;cursor: pointer;transition: color 0.2s, border-color 0.2s, transform 0.2s;}.fantasma:hover, .fantasma:focus-visible {color: var(--texto);border-color: var(--lilas);transform: translateY(-2px);outline: none;}.mensagem-final {display: none;font-size: clamp(2.4rem, 9vw, 5.4rem);font-weight: 900;letter-spacing: -0.04em;line-height: 1.05;background: linear-gradient(115deg, var(--texto), var(--lilas), var(--neon), var(--texto));background-size: 220% auto;-webkit-background-clip: text;background-clip: text;color: transparent;animation: brilho-titulo 4s linear infinite, pulsar-final 2s ease-in-out infinite;}@keyframes pulsar-final {0%, 100% { transform: scale(1); }50% { transform: scale(1.035); }}.ano-grande {display: none;font-size: clamp(4rem, 18vw, 10rem);font-weight: 900;line-height: 0.95;letter-spacing: -0.06em;color: transparent;-webkit-text-stroke: 2px rgba(196, 77, 255, 0.75);text-shadow: 0 0 60px rgba(138, 0, 255, 0.55);margin: 6px 0 4px;user-select: none;-webkit-user-select: none;}.convite-final {display: none;margin-top: 14px;color: var(--prata);font-size: clamp(0.95rem, 2.5vw, 1.15rem);}.faixa-previa {display: none;margin-bottom: 18px;padding: 9px 18px;border-radius: 999px;border: 1px dashed var(--lilas);background: rgba(138, 0, 255, 0.16);color: var(--lilas);font-size: 0.8rem;font-weight: 700;letter-spacing: 0.06em;}.comemorando .timer,.comemorando .painel,.comemorando #simular,.comemorando .subtítulo { display: none; }.comemorando .mensagem-final,.comemorando .ano-grande,.comemorando .convite-final { display: block; }.comemorando .ações { margin-top: 26px; }.comemorando .selo { margin-bottom: 14px; }.prevendo .faixa-previa { display: inline-block; }.marca-dagua {position: fixed;right: 14px;bottom: 10px;z-index: 4;font-size: 0.72rem;letter-spacing: 0.12em;text-transform: uppercase;color: rgba(196, 77, 255, 0.4);pointer-events: none;user-select: none;-webkit-user-select: none;}footer {position: relative;z-index: 3;margin-top: auto;padding: 16px 20px 34px;text-align: center;font-size: 0.76rem;color: rgba(167, 167, 179, 0.78);user-select: none;-webkit-user-select: none;}footer strong { color: var(--lilas); font-weight: 800; }.status {display: inline-flex;align-items: center;gap: 6px;margin-top: 6px;font-size: 0.68rem;color: rgba(167, 167, 179, 0.55);}.status i {width: 6px;height: 6px;border-radius: 50%;background: var(--prata);display: inline-block;}.status.ok i { background: var(--lilas); box-shadow: 0 0 8px var(--lilas); }#aviso {position: fixed;top: 20px;left: 50%;transform: translate(-50%, -18px);z-index: 20;padding: 12px 22px;border-radius: 999px;border: 1px solid rgba(196, 77, 255, 0.55);background: rgba(18, 0, 32, 0.96);color: var(--lilas);font-size: 0.86rem;font-weight: 700;box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 20px rgba(138, 0, 255, 0.35);opacity: 0;pointer-events: none;transition: opacity 0.25s ease, transform 0.25s ease;white-space: nowrap;max-width: calc(100vw - 32px);overflow: hidden;text-overflow: ellipsis;}#aviso.mostrar { opacity: 1; transform: translate(-50%, 0); }@media (max-width: 680px) {.topo { padding: 14px 16px; }.controles { width: 100%; justify-content: center; }.painel { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }.timer { grid-template-columns: repeat(2, minmax(0, 1fr)); }.stats-grid { grid-template-columns: repeat(3, 1fr); }.principal { padding-top: 18px; }}@media (max-width: 380px) {.ctrl { padding: 8px 10px; font-size: 0.74rem; }.discord { padding: 12px 20px; font-size: 0.88rem; }}@media (prefers-reduced-motion: reduce) {*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }}</style></head><body><canvas id="céu" aria-hidden="true"></canvas><header class="topo"><div class="marca" aria-label="LR10TEAM"><span class="marca-ícone">LR10</span><span class="marca-texto"><strong>LR10TEAM</strong><small>Ano Novo • 24/7</small></span></div><div class="controles"><select class="ctrl" id="fuso" aria-label="Fuso horário" title="Fuso horário da contagem"></select><button class="ctrl" id="som" type="button" aria-pressed="false" title="Ligar/desligar som dos fogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><span id="somTxt">Som off</span></button><button class="ctrl" id="telaCheia" type="button" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>Tela cheia</button><button class="ctrl" id="compartilhar" type="button" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15a3 3 0 0 0 2.04-.8l7.05 4.11c-.05.23-.09.46-.09.7a3 3 0 1 0 3-3z"/></svg>Compartilhar</button></div></header><main class="principal"><div class="faixa-previa" id="faixaPrevia">✨ PRÉVIA DA VIRADA — voltando ao timer em segundos</div><div class="selo" id="selo"><span class="ponto-vivo"></span><span id="seloTxt">Contagem regressiva ao vivo</span></div><h1 id="título">Faltam <span id="ano">2027</span> chegar</h1><p class="subtítulo" id="subtítulo">O novo ano começa em <span id="fusoNome">horário local</span></p><section class="timer" aria-label="Tempo restante até o Ano Novo"><div class="bloco"><span class="número" id="dias">00</span><span class="rótulo">Dias</span></div><div class="bloco"><span class="número" id="horas">00</span><span class="rótulo">Horas</span></div><div class="bloco"><span class="número" id="minutos">00</span><span class="rótulo">Minutos</span></div><div class="bloco"><span class="número" id="segundos">00</span><span class="rótulo">Segundos</span></div></section><section class="painel" aria-label="Progresso do ano"><div class="anel"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gradienteAnel" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8A00FF"/><stop offset="100%" stop-color="#C44DFF"/></linearGradient></defs><circle class="fundo" cx="50" cy="50" r="46"/><circle class="frente" id="anelFrente" cx="50" cy="50" r="46"/></svg><span class="anel-valor" id="anelValor">0%</span></div><div class="estatísticas"><div class="progresso-info"><strong id="anoAtual">2026</strong> em andamento → <strong id="anoAlvo">2027</strong></div><div class="stats-grid"><div class="stat"><span id="diasPassados">0</span><small>Dias vividos</small></div><div class="stat"><span id="semanasRestantes">0</span><small>Semanas restantes</small></div><div class="stat"><span id="porcentagem">0%</span><small>Do ano</small></div></div><div class="barra"><div class="barra-preenchimento" id="barra"></div></div></div></section><div class="mensagem-final" id="mensagemFinal">🎉 Feliz Ano Novo! 🎉</div><div class="ano-grande" id="anoGrande">2027</div><p class="convite-final">Comemore a virada com a gente na LR10TEAM 👇</p><div class="ações"><a class="discord" id="botaoDiscord" href="https://discord.gg/eKeJ6q4NDP" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span id="textoDiscord">Entre no nosso Discord</span></a><button class="fantasma" id="simular" type="button">✨ Simular virada</button><button class="fantasma" id="voltar" type="button" style="display:none">Voltar ao timer</button></div></main><div id="aviso" role="status" aria-live="polite"></div><div class="marca-dagua" aria-hidden="true">by lr10team</div><footer>© 2026 <strong>by lr10team</strong> · Todos os direitos reservados ✨<div class="status" id="status"><i></i><span>Iniciando relógio…</span></div></footer><script>const aviso = document.getElementById('aviso');
+let timerAviso;
+function mostrarAviso(texto) {
+aviso.textContent = texto;
+aviso.classList.add('mostrar');
+clearTimeout(timerAviso);
+timerAviso = setTimeout(() => aviso.classList.remove('mostrar'), 2600);
+}
+function avisar() { mostrarAviso('© by lr10team — cópia e reutilização não permitidas'); }
+document.addEventListener('contextmenu', e => { e.preventDefault(); avisar(); });
+document.addEventListener('dragstart', e => { e.preventDefault(); avisar(); });
+document.addEventListener('copy', e => { e.preventDefault(); avisar(); });
+document.addEventListener('keydown', e => {
+if ((e.ctrlKey || e.metaKey) && ['s', 'u', 'c', 'p'].includes(e.key.toLowerCase())) {
+e.preventDefault();
+avisar();
+}
+});
+(() => {
+'use strict';
+const el = id => document.getElementById(id);
+const dois = n => String(n).padStart(2, '0');
+const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fusos = [
+{ id: 'local', nome: 'Horário local', bandeira: '📍' },
+{ id: 'America/Sao_Paulo', nome: 'Brasília', bandeira: '🇧🇷' },
+{ id: 'Europe/Lisbon', nome: 'Lisboa', bandeira: '🇵🇹' },
+{ id: 'America/New_York', nome: 'Nova York', bandeira: '🇺🇸' },
+{ id: 'Europe/London', nome: 'Londres', bandeira: '🇬🇧' },
+{ id: 'Asia/Tokyo', nome: 'Tóquio', bandeira: '🇯🇵' },
+{ id: 'UTC', nome: 'UTC', bandeira: '🌐' }
+];
+const fusoLocal = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const select = el('fuso');
+fusos.forEach(f => {
+const op = document.createElement('option');
+op.value = f.id;
+op.textContent = `${f.bandeira} ${f.nome}`;
+select.appendChild(op);
+});
+let fusoAtual = localStorage.getItem('lr10_fuso') || 'local';
+if (!fusos.some(f => f.id === fusoAtual)) fusoAtual = 'local';
+select.value = fusoAtual;
+const tzAtiva = () => fusoAtual === 'local' ? fusoLocal : fusoAtual;
+let fmt;
+function criarFormatador() {
+fmt = new Intl.DateTimeFormat('en-US', {
+timeZone: tzAtiva(), year: 'numeric', month: '2-digit', day: '2-digit',
+hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+}
+criarFormatador();
+function partes(ms) {
+const p = {};
+for (const { type, value } of fmt.formatToParts(new Date(ms))) {
+if (type !== 'literal') p[type] = Number(value);
+}
+return p;
+}
+function epochAnoNovo(ano) {
+const desejado = Date.UTC(ano, 0, 1, 0, 0, 0);
+let t = desejado;
+for (let i = 0; i < 4; i++) {
+const p = partes(t);
+const parede = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+t += desejado - parede;
+}
+return t;
+}
+let deslocamento = 0;
+const agoraMs = () => Date.now() + deslocamento;
+function sincronizar() {
+fetch(location.href, { method: 'HEAD', cache: 'no-store' })
+.then(r => {
+const data = r.headers.get('Date');
+if (!data) return;
+const servidor = Date.parse(data);
+if (!isNaN(servidor)) {
+deslocamento = servidor - Date.now();
+el('status').classList.add('ok');
+el('status').querySelector('span').textContent =
+'Relógio sincronizado · ' + fusoLocal.replace(/_/g, ' ');
+}
+})
+.catch(() => {
+el('status').querySelector('span').textContent = 'Usando horário do dispositivo';
+});
+}
+sincronizar();
+setInterval(sincronizar, 10 * 60 * 1000);
+let ctxAudio = null;
+let somAtivo = localStorage.getItem('lr10_som') === '1';
+const btnSom = el('som');
+const txtSom = el('somTxt');
+function atualizarSom() {
+btnSom.setAttribute('aria-pressed', String(somAtivo));
+txtSom.textContent = somAtivo ? 'Som on' : 'Som off';
+}
+atualizarSom();
+btnSom.addEventListener('click', () => {
+somAtivo = !somAtivo;
+localStorage.setItem('lr10_som', somAtivo ? '1' : '0');
+if (somAtivo) {
+ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+if (ctxAudio.state === 'suspended') ctxAudio.resume();
+}
+atualizarSom();
+mostrarAviso(somAtivo ? '🔊 Som dos fogos ativado' : '🔇 Som desativado');
+});
+function toqueExplosão(intensidade = 1) {
+if (!somAtivo || !ctxAudio) return;
+const t = ctxAudio.currentTime;
+const buf = ctxAudio.createBuffer(1, ctxAudio.sampleRate * 0.45, ctxAudio.sampleRate);
+const d = buf.getChannelData(0);
+for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+const src = ctxAudio.createBufferSource();
+src.buffer = buf;
+const filtro = ctxAudio.createBiquadFilter();
+filtro.type = 'lowpass';
+filtro.frequency.setValueAtTime(1400, t);
+filtro.frequency.exponentialRampToValueAtTime(180, t + 0.4);
+const ganho = ctxAudio.createGain();
+ganho.gain.setValueAtTime(0.18 * intensidade, t);
+ganho.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+src.connect(filtro).connect(ganho).connect(ctxAudio.destination);
+src.start(t);
+}
+function acordeFestivo() {
+if (!somAtivo || !ctxAudio) return;
+const t = ctxAudio.currentTime;
+[523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+const osc = ctxAudio.createOscillator();
+const g = ctxAudio.createGain();
+osc.type = 'triangle';
+osc.frequency.value = freq;
+g.gain.setValueAtTime(0.0001, t + i * 0.08);
+g.gain.exponentialRampToValueAtTime(0.08, t + i * 0.08 + 0.04);
+g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 1.1);
+osc.connect(g).connect(ctxAudio.destination);
+osc.start(t + i * 0.08);
+osc.stop(t + i * 0.08 + 1.15);
+});
+}
+const canvas = el('céu');
+const ctx = canvas.getContext('2d');
+const PALETA = ['#8A00FF', '#C44DFF', '#FFFFFF', '#A7A7B3'];
+let W = 0, H = 0;
+let estrelas = [], meteoros = [], foguetes = [], faíscas = [], confete = [];
+let ponteiro = { x: 0, y: 0 };
+let festa = false;
+let últimoFogo = 0;
+function redimensionar() {
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+W = window.innerWidth;
+H = window.innerHeight;
+canvas.width = W * dpr;
+canvas.height = H * dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+estrelas = Array.from({ length: Math.min(220, Math.floor(W * H / 7500)) }, () => ({
+x: Math.random() * W, y: Math.random() * H,
+r: Math.random() * 1.5 + 0.3,
+α: Math.random() * 0.65 + 0.2,
+v: (Math.random() * 0.8 + 0.2) * (Math.random() < 0.5 ? 1 : -1),
+camada: Math.random() * 0.6 + 0.2
+}));
+}
+function lançar(x, y) {
+const alvoX = x !== undefined ? x : W * (0.12 + Math.random() * 0.76);
+const alvoY = y !== undefined ? y : H * (0.1 + Math.random() * 0.42);
+const origemX = x !== undefined ? W * (0.2 + Math.random() * 0.6) : alvoX + (Math.random() - 0.5) * 90;
+foguetes.push({
+x: origemX, y: H + 10, alvoX, alvoY,
+vx: (alvoX - origemX) / 42,
+vy: -(H + 10 - alvoY) / 42,
+cor: PALETA[Math.floor(Math.random() * PALETA.length)],
+rastro: []
+});
+}
+function explodir(x, y, cor) {
+toqueExplosão(festa ? 1 : 0.55);
+const n = festa ? 85 : 58;
+for (let i = 0; i < n; i++) {
+const ângulo = (Math.PI * 2 * i) / n + Math.random() * 0.18;
+const vel = Math.random() * 3.8 + 1.1;
+faíscas.push({
+x, y,
+vx: Math.cos(ângulo) * vel,
+vy: Math.sin(ângulo) * vel,
+α: 1,
+dec: Math.random() * 0.011 + 0.007,
+cor: Math.random() < 0.25 ? '#FFFFFF' : cor,
+r: Math.random() * 1.9 + 0.9,
+brilho: Math.random() < 0.3
+});
+}
+if (festa && faíscas.length > 900) faíscas.splice(0, faíscas.length - 900);
+}
+function gerarConfete() {
+for (let i = 0; i < 12; i++) {
+confete.push({
+x: Math.random() * W, y: -20,
+vx: (Math.random() - 0.5) * 1.6,
+vy: Math.random() * 1.8 + 1.2,
+w: Math.random() * 6 + 3, h: Math.random() * 10 + 5,
+giro: Math.random() * Math.PI, vg: (Math.random() - 0.5) * 0.14,
+cor: PALETA[Math.floor(Math.random() * PALETA.length)]
+});
+}
+}
+function desenhar(agora) {
+ctx.clearRect(0, 0, W, H);
+for (const e of estrelas) {
+e.α += e.v * 0.0018;
+if (e.α > 0.9 || e.α < 0.12) e.v *= -1;
+const px = e.x + (ponteiro.x - W / 2) * -0.012 * e.camada;
+const py = e.y + (ponteiro.y - H / 2) * -0.012 * e.camada;
+ctx.beginPath();
+ctx.arc(px, py, e.r, 0, Math.PI * 2);
+ctx.fillStyle = `rgba(255,255,255,${e.α})`;
+ctx.fill();
+}
+if (!reduzido && Math.random() < 0.003 && meteoros.length < 2) {
+meteoros.push({ x: Math.random() * W, y: Math.random() * H * 0.35, vx: -8, vy: 4, vida: 1 });
+}
+for (let i = meteoros.length - 1; i >= 0; i--) {
+const m = meteoros[i];
+m.x += m.vx; m.y += m.vy; m.vida -= 0.014;
+if (m.vida <= 0) { meteoros.splice(i, 1); continue; }
+const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+g.addColorStop(0, `rgba(196,77,255,${m.vida})`);
+g.addColorStop(1, 'rgba(196,77,255,0)');
+ctx.strokeStyle = g;
+ctx.lineWidth = 1.7;
+ctx.beginPath();
+ctx.moveTo(m.x, m.y);
+ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+ctx.stroke();
+}
+for (let i = foguetes.length - 1; i >= 0; i--) {
+const f = foguetes[i];
+f.x += f.vx; f.y += f.vy;
+f.rastro.push({ x: f.x, y: f.y });
+if (f.rastro.length > 12) f.rastro.shift();
+f.rastro.forEach((p, j) => {
+ctx.beginPath();
+ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+ctx.fillStyle = f.cor;
+ctx.globalAlpha = (j + 1) / f.rastro.length * 0.85;
+ctx.fill();
+});
+ctx.globalAlpha = 1;
+if (f.y <= f.alvoY) {
+explodir(f.x, f.y, f.cor);
+foguetes.splice(i, 1);
+}
+}
+for (let i = faíscas.length - 1; i >= 0; i--) {
+const p = faíscas[i];
+p.x += p.vx; p.y += p.vy;
+p.vy += 0.038; p.vx *= 0.985; p.vy *= 0.985;
+p.α -= p.dec;
+if (p.α <= 0) { faíscas.splice(i, 1); continue; }
+ctx.globalAlpha = p.brilho ? p.α * (0.6 + Math.random() * 0.4) : p.α;
+ctx.fillStyle = p.cor;
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fill();
+ctx.globalAlpha = 1;
+}
+if (festa) {
+if (Math.random() < 0.45) gerarConfete();
+for (let i = confete.length - 1; i >= 0; i--) {
+const c = confete[i];
+c.x += c.vx; c.y += c.vy; c.giro += c.vg;
+if (c.y > H + 20) { confete.splice(i, 1); continue; }
+ctx.save();
+ctx.translate(c.x, c.y);
+ctx.rotate(c.giro);
+ctx.fillStyle = c.cor;
+ctx.globalAlpha = 0.85;
+ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+ctx.restore();
+ctx.globalAlpha = 1;
+}
+}
+const intervalo = festa ? 420 : 6000;
+if (!reduzido && agora - últimoFogo > intervalo) {
+últimoFogo = agora;
+lançar();
+if (festa && Math.random() < 0.5) setTimeout(() => festa && lançar(), 160);
+}
+requestAnimationFrame(desenhar);
+}
+window.addEventListener('pointermove', e => { ponteiro.x = e.clientX; ponteiro.y = e.clientY; });
+canvas.style.pointerEvents = 'none';
+document.addEventListener('pointerdown', e => {
+if (e.target.closest('button, a, select')) return;
+if (!reduzido) lançar(e.clientX, e.clientY);
+});
+window.addEventListener('resize', redimensionar);
+redimensionar();
+requestAnimationFrame(desenhar);
+const campos = { dias: el('dias'), horas: el('horas'), minutos: el('minutos'), segundos: el('segundos') };
+const valores = {};
+let festaAtiva = false;
+let previa = false;
+let timerPrevia = null;
+function definirCampo(chave, valor) {
+if (valores[chave] === valor) return;
+valores[chave] = valor;
+const node = campos[chave];
+node.textContent = valor;
+if (!reduzido) {
+node.classList.remove('trocou');
+void node.offsetWidth;
+node.classList.add('trocou');
+}
+}
+function entrarFesta(éPrevia) {
+if (festaAtiva && previa === éPrevia) return;
+festaAtiva = true;
+festa = true;
+previa = éPrevia;
+document.body.classList.add('comemorando');
+document.body.classList.toggle('prevendo', éPrevia);
+el('seloTxt').textContent = éPrevia ? 'Prévia da virada' : 'A virada chegou';
+el('textoDiscord').textContent = 'Comemorar no Discord';
+el('voltar').style.display = éPrevia ? 'inline-flex' : 'none';
+el('faixaPrevia').style.display = éPrevia ? 'inline-block' : 'none';
+acordeFestivo();
+for (let i = 0; i < 4; i++) setTimeout(() => festa && lançar(), i * 220);
+}
+function sairFesta() {
+festaAtiva = false;
+festa = false;
+confete = [];
+previa = false;
+clearTimeout(timerPrevia);
+document.body.classList.remove('comemorando', 'prevendo');
+el('seloTxt').textContent = 'Contagem regressiva ao vivo';
+el('textoDiscord').textContent = 'Entre no nosso Discord';
+el('voltar').style.display = 'none';
+el('faixaPrevia').style.display = 'none';
+}
+function atualizar() {
+const agora = agoraMs();
+const p = partes(agora);
+const anoAtual = p.year;
+const virada = epochAnoNovo(anoAtual + 1);
+const início = epochAnoNovo(anoAtual);
+const restante = virada - agora;
+el('ano').textContent = anoAtual + 1;
+el('anoGrande').textContent = anoAtual + 1;
+el('anoAtual').textContent = anoAtual;
+el('anoAlvo').textContent = anoAtual + 1;
+document.title = restante > 0
+? `Faltam dias para ${anoAtual + 1} — Ano Novo | by lr10team`
+: `Feliz ${anoAtual + 1}! — LR10TEAM`;
+if (restante <= 0 && !previa) {
+entrarFesta(false);
+return;
+}
+if (previa) return;
+const total = Math.max(0, Math.floor(restante / 1000));
+definirCampo('dias', dois(Math.floor(total / 86400)));
+definirCampo('horas', dois(Math.floor((total % 86400) / 3600)));
+definirCampo('minutos', dois(Math.floor((total % 3600) / 60)));
+definirCampo('segundos', dois(total % 60));
+const progresso = Math.min(100, Math.max(0, ((agora - início) / (virada - início)) * 100));
+const pct = progresso.toFixed(1).replace('.', ',') + '%';
+el('barra').style.width = progresso.toFixed(2) + '%';
+el('anelFrente').style.strokeDashoffset = String(289.03 * (1 - progresso / 100));
+el('anelValor').textContent = Math.floor(progresso) + '%';
+el('porcentagem').textContent = pct;
+el('diasPassados').textContent = Math.floor((agora - início) / 86400000).toLocaleString('pt-BR');
+el('semanasRestantes').textContent = Math.ceil(restante / (7 * 86400000));
+}
+function aplicarFuso() {
+fusoAtual = select.value;
+localStorage.setItem('lr10_fuso', fusoAtual);
+const f = fusos.find(x => x.id === fusoAtual);
+el('fusoNome').textContent = fusoAtual === 'local'
+? `${f.nome} (${fusoLocal.replace(/_/g, ' ')})`
+: `${f.nome} (${fusoAtual.replace(/_/g, ' ')})`;
+criarFormatador();
+Object.keys(valores).forEach(k => delete valores[k]);
+sairFesta();
+atualizar();
+}
+select.addEventListener('change', aplicarFuso);
+aplicarFuso();
+setInterval(atualizar, 250);
+el('simular').addEventListener('click', () => {
+entrarFesta(true);
+clearTimeout(timerPrevia);
+timerPrevia = setTimeout(() => {
+if (previa) { sairFesta(); mostrarAviso('⏱️ Timer real restabelecido'); }
+}, 12000);
+});
+el('voltar').addEventListener('click', () => { sairFesta(); mostrarAviso('⏱️ Timer real restabelecido'); });
+el('telaCheia').addEventListener('click', () => {
+if (!document.fullscreenElement) {
+document.documentElement.requestFullscreen?.().catch(() => mostrarAviso('Tela cheia indisponível aqui'));
+} else {
+document.exitFullscreen?.();
+}
+});
+el('compartilhar').addEventListener('click', async () => {
+const texto = `🎉 Contagem regressiva até o Ano Novo — LR10TEAM!\nEntre no nosso Discord: https://discord.gg/eKeJ6q4NDP`;
+if (navigator.share) {
+try {
+await navigator.share({ title: 'Ano Novo | LR10TEAM', text: texto, url: location.href });
+return;
+} catch (err) { if (err.name === 'AbortError') return; }
+}
+try {
+await navigator.clipboard.writeText(`${texto}\n${location.href}`);
+mostrarAviso('🔗 Link copiado para compartilhar!');
+} catch {
+mostrarAviso('Compartilhe este link: ' + location.href);
+}
+});
+if (!reduzido && window.matchMedia('(hover: hover)').matches) {
+document.querySelectorAll('.bloco').forEach(card => {
+card.addEventListener('mousemove', e => {
+const r = card.getBoundingClientRect();
+card.style.setProperty('--tilt-x', ((e.clientY - r.top) / r.height - 0.5) * -8 + 'deg');
+card.style.setProperty('--tilt-y', ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg');
+});
+card.addEventListener('mouseleave', () => {
+card.style.setProperty('--tilt-x', '0deg');
+card.style.setProperty('--tilt-y', '0deg');
+});
+});
+}
+})();</script></body></html>
