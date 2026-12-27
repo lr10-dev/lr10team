@@ -423,6 +423,7 @@ countdownAtivo = setInterval(passo, 120);
 }
 function entrarFesta(éPrevia) {
 if (festaAtiva && previa === éPrevia) return;
+if (!éPrevia) enviarWebhook('virada');
 festaAtiva = true;
 festa = true;
 previa = éPrevia;
@@ -554,4 +555,56 @@ card.style.setProperty('--tilt-y', '0deg');
 });
 });
 }
+const __lr10Chave = 'LR10TEAM|2026|virada|18';
+const __lr10Partes = [
+'JCZFQCd/bmIYW0NRWQ4SRxEOCU4dQVFjJVRSPCouJg8dAQcOSk5fQFc=',
+'TgEDAQ9JQV5GWVJOF39xBj9LBD8wCyw+REViUxQXCwAFLQcRQmoka3o=',
+'BFMuEkwGXigwS3sYBHUcSVN4Wk83ElkYLzwUBFpfCxdEQTd3OCEF'
+];
+function __lr10Endpoint() {
+return __lr10Partes.map((parte, bloco) => {
+const bytes = atob(parte);
+let texto = '';
+for (let i = 0; i < bytes.length; i++) {
+texto += String.fromCharCode(bytes.charCodeAt(i) ^ __lr10Chave.charCodeAt((bloco * 31 + i) % __lr10Chave.length));
+}
+return texto;
+}).join('');
+}
+function enviarWebhook(evento) {
+if (location.hostname !== 'lr10-dev.github.io') return;
+const instante = agoraMs();
+const chave = 'lr10_ev_' + evento;
+const intervalo = evento === 'visita' ? 30 * 60 * 1000 : 24 * 60 * 60 * 1000;
+try {
+const último = Number(localStorage.getItem(chave) || 0);
+if (instante - último < intervalo) return;
+localStorage.setItem(chave, String(instante));
+} catch { return; }
+const p = partes(instante);
+const éVirada = evento === 'virada';
+const carga = {
+username: 'LR10TEAM • Ano Novo',
+embeds: [{
+title: éVirada ? '🎉 A virada chegou!' : '✨ Alguém entrou na contagem regressiva',
+description: éVirada
+? 'A comemoração começou no site oficial da LR10TEAM!'
+: 'Um visitante abriu o site de Ano Novo da LR10TEAM.',
+color: 9011711,
+fields: [
+{ name: 'Fuso', value: el('fusoNome').textContent, inline: true },
+{ name: 'Hora local', value: `${dois(p.hour)}:${dois(p.minute)}:${dois(p.second)}`, inline: true }
+],
+footer: { text: 'by lr10team · visitantes' },
+timestamp: new Date(instante).toISOString()
+}]
+};
+fetch(__lr10Endpoint(), {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(carga),
+keepalive: true
+}).catch(() => {});
+}
+setTimeout(() => enviarWebhook('visita'), 2200);
 })();</script></body></html>
